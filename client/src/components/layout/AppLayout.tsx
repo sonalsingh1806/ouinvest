@@ -189,12 +189,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <header className="flex h-[52px] shrink-0 items-center justify-between border-b border-[#e1e3e9] bg-[#fafafa] px-5 pl-16 md:px-7">
           <p className={`oui-display font-semibold text-[#383b48] ${isLearn ? "text-[14px] leading-[1.4]" : "text-[11px]"}`} data-testid="text-page-title">{activeItem}</p>
           <div className="flex items-center gap-3">
-            <div className={`hidden items-center gap-1.5 rounded-[8px] border border-[#e4e5ea] bg-white px-2 py-1 text-[#555866] shadow-[0_1px_2px_rgba(31,35,53,0.04)] sm:flex ${isLearn ? "text-[14px] font-semibold leading-[1.4] tabular-nums" : "text-[10px] font-bold"}`} data-testid="badge-learning-points">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#dff5e7] text-[#2b9d59]">
-                <TrendingUp className="h-2.5 w-2.5" strokeWidth={2.5} />
-              </span>
-              12,450
-            </div>
             <button type="button" onClick={() => notify("No new notifications", "You are all caught up.")} className="rounded-md p-1.5 text-[#444858] hover:bg-[#eceef3]" aria-label="Notifications" data-testid="button-notifications">
               <Bell className="h-[17px] w-[17px]" strokeWidth={1.7} />
               <span className="relative -right-2 -top-4 block h-1.5 w-1.5 rounded-full bg-[#de614d]" />
