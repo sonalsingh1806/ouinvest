@@ -1,0 +1,485 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OUIinvest visual system: calm paper, indigo ink, and optimistic lime. */
+:root {
+  --background: 228 18% 96%;
+  --foreground: 230 24% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 230 24% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 24% 16%;
+  --primary: 226 39% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 226 24% 92%;
+  --secondary-foreground: 230 24% 16%;
+  --muted: 228 18% 94%;
+  --muted-foreground: 226 10% 48%;
+  --accent: 73 67% 83%;
+  --accent-foreground: 230 24% 16%;
+  --border: 228 18% 88%;
+  --input: 228 18% 88%;
+  --ring: 226 39% 36%;
+  --radius: 0.7rem;
+  --font-body: "DM Sans", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+.dark {
+  --background: 230 24% 12%;
+  --foreground: 228 18% 96%;
+  --card: 230 24% 16%;
+  --card-foreground: 228 18% 96%;
+  --popover: 230 24% 16%;
+  --popover-foreground: 228 18% 96%;
+  --muted: 230 20% 22%;
+  --muted-foreground: 228 12% 72%;
+  --border: 230 18% 28%;
+}
+
+@layer base {
+  .all-unset {
+    all: unset;
+  }
+}
+
+
+:root {
+  --app-body-large-lowercase-font-family: "Roboto", Helvetica;
+  --app-body-large-lowercase-font-size: 16px;
+  --app-body-large-lowercase-font-style: normal;
+  --app-body-large-lowercase-font-weight: 400;
+  --app-body-large-lowercase-letter-spacing: 0.20000000298023224px;
+  --app-body-large-lowercase-line-height: 20px;
+  --app-body-large-uppercase-font-family: "Roboto", Helvetica;
+  --app-body-large-uppercase-font-size: 16px;
+  --app-body-large-uppercase-font-style: normal;
+  --app-body-large-uppercase-font-weight: 400;
+  --app-body-large-uppercase-letter-spacing: 0.20000000298023224px;
+  --app-body-large-uppercase-line-height: 20px;
+  --app-title-medium-lowercase-font-family: "Roboto", Helvetica;
+  --app-title-medium-lowercase-font-size: 16px;
+  --app-title-medium-lowercase-font-style: normal;
+  --app-title-medium-lowercase-font-weight: 500;
+  --app-title-medium-lowercase-letter-spacing: 0.15000000596046448px;
+  --app-title-medium-lowercase-line-height: 20px;
+  --app-title-medium-uppercase-font-family: "Roboto", Helvetica;
+  --app-title-medium-uppercase-font-size: 16px;
+  --app-title-medium-uppercase-font-style: normal;
+  --app-title-medium-uppercase-font-weight: 500;
+  --app-title-medium-uppercase-letter-spacing: 0.15000000596046448px;
+  --app-title-medium-uppercase-line-height: 20px;
+  --app-title-small-lowercase-font-family: "Roboto", Helvetica;
+  --app-title-small-lowercase-font-size: 14px;
+  --app-title-small-lowercase-font-style: normal;
+  --app-title-small-lowercase-font-weight: 500;
+  --app-title-small-lowercase-letter-spacing: 0.10000000149011612px;
+  --app-title-small-lowercase-line-height: 20px;
+  --black: rgba(0, 0, 0, 1);
+  --body-medium-font-family: "Inter", Helvetica;
+  --body-medium-font-size: 14px;
+  --body-medium-font-style: normal;
+  --body-medium-font-weight: 500;
+  --body-medium-letter-spacing: 0px;
+  --body-medium-line-height: 24px;
+  --box-shadow-shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+  --component-button-font-family: "Geist", Helvetica;
+  --component-button-font-size: 14px;
+  --component-button-font-style: normal;
+  --component-button-font-weight: 500;
+  --component-button-letter-spacing: 0px;
+  --component-button-line-height: 20px;
+  --component-label-500-font-family: "Geist", Helvetica;
+  --component-label-500-font-size: 14px;
+  --component-label-500-font-style: normal;
+  --component-label-500-font-weight: 500;
+  --component-label-500-letter-spacing: 0px;
+  --component-label-500-line-height: 14px;
+  --dark-blue: rgba(48, 52, 82, 1);
+  --detail-font-family: "Inter", Helvetica;
+  --detail-font-size: 12px;
+  --detail-font-style: normal;
+  --detail-font-weight: 500;
+  --detail-letter-spacing: 0px;
+  --detail-line-height: 20px;
+  --grid-light-blue: rgba(245, 247, 252, 1);
+  --headings-large-font-family: "Geist", Helvetica;
+  --headings-large-font-size: 24px;
+  --headings-large-font-style: normal;
+  --headings-large-font-weight: 600;
+  --headings-large-letter-spacing: 0.4000000059604645px;
+  --headings-large-line-height: 32px;
+  --light-blue: rgba(110, 113, 134, 1);
+  --light-gray: rgba(134, 134, 134, 1);
+  --light-themeborder-and-dividerborder-and-divider: rgba(205, 213, 233, 1);
+  --p-ui-font-family: "Inter", Helvetica;
+  --p-ui-font-size: 16px;
+  --p-ui-font-style: normal;
+  --p-ui-font-weight: 400;
+  --p-ui-letter-spacing: 0px;
+  --p-ui-line-height: 24px;
+  --shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.09);
+  --shadow-small: 0px 1px 3px 0px rgba(0, 0, 0, 0.05);
+  --slate-100: rgba(241, 245, 249, 1);
+  --slate-400: rgba(148, 163, 184, 1);
+  --slate-500: rgba(100, 116, 139, 1);
+  --slate-700: rgba(51, 65, 85, 1);
+  --slate-900: rgba(15, 23, 42, 1);
+  --stroke-light-blue: rgba(146, 148, 163, 1);
+  --subtle-medium-font-family: "Inter", Helvetica;
+  --subtle-medium-font-size: 14px;
+  --subtle-medium-font-style: normal;
+  --subtle-medium-font-weight: 500;
+  --subtle-medium-letter-spacing: 0px;
+  --subtle-medium-line-height: 20px;
+  --system-colorsgreen-400: rgba(4, 206, 0, 1);
+  --text-2xl-font-bold-font-family: "Geist", Helvetica;
+  --text-2xl-font-bold-font-size: 24px;
+  --text-2xl-font-bold-font-style: normal;
+  --text-2xl-font-bold-font-weight: 700;
+  --text-2xl-font-bold-letter-spacing: 0px;
+  --text-2xl-font-bold-line-height: 32px;
+  --text-base-semi-bold-font-family: "Inter", Helvetica;
+  --text-base-semi-bold-font-size: 16px;
+  --text-base-semi-bold-font-style: normal;
+  --text-base-semi-bold-font-weight: 600;
+  --text-base-semi-bold-letter-spacing: 0px;
+  --text-base-semi-bold-line-height: 24px;
+  --text-extra-small-uppercase-font-family: "Geist", Helvetica;
+  --text-extra-small-uppercase-font-size: 12px;
+  --text-extra-small-uppercase-font-style: normal;
+  --text-extra-small-uppercase-font-weight: 400;
+  --text-extra-small-uppercase-letter-spacing: 0px;
+  --text-extra-small-uppercase-line-height: 20px;
+  --text-lg-font-semibold-font-family: "Geist", Helvetica;
+  --text-lg-font-semibold-font-size: 18px;
+  --text-lg-font-semibold-font-style: normal;
+  --text-lg-font-semibold-font-weight: 600;
+  --text-lg-font-semibold-letter-spacing: 0px;
+  --text-lg-font-semibold-line-height: 28px;
+  --text-regular-normal-font-family: "Roboto", Helvetica;
+  --text-regular-normal-font-size: 16px;
+  --text-regular-normal-font-style: normal;
+  --text-regular-normal-font-weight: 400;
+  --text-regular-normal-letter-spacing: 0px;
+  --text-regular-normal-line-height: 150%;
+  --text-single-200-medium-font-family: "Inter", Helvetica;
+  --text-single-200-medium-font-size: 14px;
+  --text-single-200-medium-font-style: normal;
+  --text-single-200-medium-font-weight: 500;
+  --text-single-200-medium-letter-spacing: 0px;
+  --text-single-200-medium-line-height: 16px;
+  --text-sm-font-regular-font-family: "Geist", Helvetica;
+  --text-sm-font-regular-font-size: 14px;
+  --text-sm-font-regular-font-style: normal;
+  --text-sm-font-regular-font-weight: 400;
+  --text-sm-font-regular-letter-spacing: 0px;
+  --text-sm-font-regular-line-height: 20px;
+  --text-sm-regular-font-family: "Inter", Helvetica;
+  --text-sm-regular-font-size: 14px;
+  --text-sm-regular-font-style: normal;
+  --text-sm-regular-font-weight: 400;
+  --text-sm-regular-letter-spacing: 0px;
+  --text-sm-regular-line-height: 20px;
+  --text-sm-semi-bold-font-family: "Inter", Helvetica;
+  --text-sm-semi-bold-font-size: 14px;
+  --text-sm-semi-bold-font-style: normal;
+  --text-sm-semi-bold-font-weight: 600;
+  --text-sm-semi-bold-letter-spacing: 0px;
+  --text-sm-semi-bold-line-height: 20px;
+  --text-small-500-font-family: "Geist", Helvetica;
+  --text-small-500-font-size: 14px;
+  --text-small-500-font-style: normal;
+  --text-small-500-font-weight: 500;
+  --text-small-500-letter-spacing: 0px;
+  --text-small-500-line-height: 20px;
+  --text-small-font-family: "Geist", Helvetica;
+  --text-small-font-size: 14px;
+  --text-small-font-style: normal;
+  --text-small-font-weight: 400;
+  --text-small-letter-spacing: 0px;
+  --text-small-line-height: 20px;
+  --text-xs-font-normal-font-family: "Geist", Helvetica;
+  --text-xs-font-normal-font-size: 12px;
+  --text-xs-font-normal-font-style: normal;
+  --text-xs-font-normal-font-weight: 400;
+  --text-xs-font-normal-letter-spacing: 0px;
+  --text-xs-font-normal-line-height: 16px;
+  --text-xs-font-semibold-font-family: "Geist", Helvetica;
+  --text-xs-font-semibold-font-size: 12px;
+  --text-xs-font-semibold-font-style: normal;
+  --text-xs-font-semibold-font-weight: 600;
+  --text-xs-font-semibold-letter-spacing: 0px;
+  --text-xs-font-semibold-line-height: 16px;
+  --text-xs-medium-font-family: "Inter", Helvetica;
+  --text-xs-medium-font-size: 12px;
+  --text-xs-medium-font-style: normal;
+  --text-xs-medium-font-weight: 500;
+  --text-xs-medium-letter-spacing: 0px;
+  --text-xs-medium-line-height: 16px;
+  --text-xs-regular-font-family: "Inter", Helvetica;
+  --text-xs-regular-font-size: 12px;
+  --text-xs-regular-font-style: normal;
+  --text-xs-regular-font-weight: 400;
+  --text-xs-regular-letter-spacing: 0px;
+  --text-xs-regular-line-height: 16px;
+  --white: rgba(255, 255, 255, 1);
+}
+
+:root {
+  --animate-spin: spin 1s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 8s infinite;
+}
+
+.animate-spin {
+  animation: var(--animate-spin);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes image-glow {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
+  }
+
+  10% {
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  90%,
+  to {
+    background-position: calc(-100% - var(--shimmer-width)) 0;
+  }
+
+  30%,
+  60% {
+    background-position: calc(100% + var(--shimmer-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    --card: transparent;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 215 20.2% 65.1%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+
+    --card: transparent;
+    --card-foreground: 213 31% 91%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 216 34% 17%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+@layer base {
+  html {
+    background: hsl(var(--background));
+  }
+
+  body {
+    min-width: 320px;
+    font-family: var(--font-body);
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .oui-dashboard {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  .oui-display {
+    font-family: var(--font-display);
+  }
+
+  .oui-card {
+    border: 1px solid hsl(228 18% 89%);
+    border-radius: 14px;
+    background: hsl(var(--card));
+    box-shadow: 0 1px 2px hsl(230 20% 14% / 0.03);
+  }
+
+  .oui-button {
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .oui-button:active {
+    transform: translateY(1px);
+  }
+
+  .oui-noise::after {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  }
+
+  .oui-scrollbar::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .oui-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: hsl(226 12% 76%);
+  }
+}
