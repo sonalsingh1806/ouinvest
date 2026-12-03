@@ -21,7 +21,7 @@ client/
     hooks/           use-learning, use-simulation, use-toast
     lib/             learning content + progress, simulation engine, media helper
 server.js            production server (Railway entry point)
-railway.json         Railway build/deploy config
+run-local.cmd        Windows: double-click to install, build and run locally
 ```
 
 ## Local development
@@ -39,10 +39,13 @@ npm start          # serve dist/ at http://localhost:3000
 
 ## Deploying to Railway
 
+Railway's default builder (Railpack) detects this as a Node app. It runs `npm ci`, then `npm run build`, then `npm start`. You don't need a config file.
+
 1. In Railway, choose **New Project → Deploy from GitHub repo** and pick this repository.
-2. Railway reads `railway.json`. It runs `npm run build` to build and `npm start` to start the app, and it checks `/health`.
-3. You don't need to set any environment variables. Railway sets `PORT` itself.
-4. Under **Settings → Networking**, choose **Generate Domain** to get a public URL.
+2. In the service's **Settings**, find **Deploy → Healthcheck Path** and set it to `/health`. This step is optional but recommended.
+3. Under **Settings → Networking**, choose **Generate Domain** to get a public URL.
+
+You don't need to set any environment variables. Railway sets `PORT` itself, and the app uses Node 20 or later (`engines` in `package.json`).
 
 ### Lesson videos
 
