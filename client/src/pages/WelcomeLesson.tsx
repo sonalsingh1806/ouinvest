@@ -125,7 +125,7 @@ export function WelcomeLesson() {
   };
 
   const quizCorrect = flQuizQuestions.every((q, i) => answers[`q${i}`] === q.correct);
-  const handleFinish = () => {
+  const handleFinish = async () => {
     clearChapterLessonProgressError();
     if (!isLoaded) return;
     if (chapterFinished) {
@@ -142,9 +142,12 @@ export function WelcomeLesson() {
       return;
     }
     setHint(null);
-    if (!markChapterLessonComplete(FL_CHAPTER_ID, 11)) return;
-    if (!markLessonComplete(FL_CHAPTER_ID)) {
-      setHint("Your chapter completion could not be saved in this browser. Please try again.");
+    if (!(await markChapterLessonComplete(FL_CHAPTER_ID, 11))) {
+      setHint("Your chapter completion could not be saved. Please try again.");
+      return;
+    }
+    if (!(await markLessonComplete(FL_CHAPTER_ID))) {
+      setHint("Your chapter completion could not be saved. Please try again.");
       return;
     }
     setLocation(FL_COMPLETE_PATH);

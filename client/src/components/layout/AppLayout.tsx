@@ -6,12 +6,13 @@ import {
   Home,
   Menu,
   MessageCircle,
-  MoreVertical,
+  LogOut,
   Search,
   TrendingUp,
   X,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/lib/auth";
 
 type NavItem = {
   label: string;
@@ -44,6 +45,13 @@ export function BrandMark() {
 export function AppLayout({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
+  const { user, logout } = useAuth();
+  const initials = (user?.name ?? "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join("") || "?";
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   // Both sections use the same, readable navigation type scale.
@@ -156,13 +164,20 @@ export function AppLayout({ children }: { children: ReactNode }) {
           })}
 
           <div className="mt-5 flex items-center gap-2 border-t border-[#e2e4ea] px-1.5 pt-3">
-            <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d98d6b] font-bold text-white ${isLearn ? "text-[11px]" : "text-[9px]"}`} data-testid="avatar-jane">JD</div>
-            <button type="button" onClick={() => notify("Jane Doe", "Profile controls are ready.")} className="min-w-0 text-left" data-testid="button-profile">
-              <p className={`truncate font-semibold text-[#383b48] ${isLearn ? "text-[14px] leading-[1.4]" : "text-[9px]"}`}>Jane Doe</p>
-              <p className={`truncate text-[#9296a3] ${isLearn ? "text-[12px] leading-[1.5]" : "text-[8px]"}`}>janedoe@example.com</p>
-            </button>
-            <button type="button" onClick={() => notify("More profile options")} className="ml-auto text-[#7e8290]" aria-label="More profile options" data-testid="button-profile-more">
-              <MoreVertical className="h-3.5 w-3.5" />
+            <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d98d6b] font-bold text-white ${isLearn ? "text-[11px]" : "text-[9px]"}`} data-testid="avatar-user" aria-hidden="true">{initials}</div>
+            <div className="min-w-0" data-testid="text-current-user">
+              <p className={`truncate font-semibold text-[#383b48] ${isLearn ? "text-[14px] leading-[1.4]" : "text-[9px]"}`}>{user?.name}</p>
+              <p className={`truncate text-[#9296a3] ${isLearn ? "text-[12px] leading-[1.5]" : "text-[8px]"}`}>{user?.email}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="ml-auto rounded-md p-1.5 text-[#7e8290] hover:bg-[#eceef3] hover:text-[#303452]"
+              aria-label="Log out"
+              title="Log out"
+              data-testid="button-logout"
+            >
+              <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
         </nav>

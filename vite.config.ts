@@ -17,5 +17,7 @@ export default defineConfig({
   server: {
     port: parseInt(process.env.PORT || "5173", 10),
     host: "0.0.0.0",
+    // In development, API calls go to the Express server started with `npm run dev:api`.
+    proxy: { "/api": "http://localhost:3000" },
   },
 });

@@ -3,17 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "OUIinvest — learning modules and an investing simulation",
+  "description": "OUIinvest \u2014 learning modules with accounts, and an investing simulation",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "vite",
+    "dev:api": "node --watch server.js --api-only",
     "build": "vite build",
     "start": "node server.js",
     "check": "tsc",
-    "test": "node --import tsx --test client/src/lib/*.test.ts"
+    "test": "node --import tsx --test client/src/lib/*.test.ts server/*.test.js"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "^1.1.7",
@@ -27,6 +28,7 @@
     "compression": "^1.8.0",
     "express": "^5.0.1",
     "lucide-react": "^0.453.0",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwind-merge": "^2.6.0",

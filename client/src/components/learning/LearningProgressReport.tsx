@@ -37,7 +37,7 @@ export function LearningProgressReport({
         <div className="h-full rounded-full bg-[#4164ae]" style={{ width: `${percent}%` }} />
       </div>
       <p className="mt-2 text-[14px] text-[#707581]" data-testid="text-progress-storage-note">
-        Saved in this browser only.
+        Saved to your account.
       </p>
       {progressError && (
         <div role="alert" className="mt-3 flex items-start gap-2 text-[14px] text-[#934f23]" data-testid="alert-progress-error">
