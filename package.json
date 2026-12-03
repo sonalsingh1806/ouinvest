@@ -9,11 +9,14 @@
     "node": ">=20"
   },
   "scripts": {
+    "build:engine": "esbuild client/src/lib/simulation-engine.ts --format=esm --platform=node --log-level=warning --outfile=server/generated/simulation-engine.js",
     "dev": "vite",
+    "predev:api": "npm run build:engine",
     "dev:api": "node --watch server.js --api-only",
-    "build": "vite build",
+    "build": "npm run build:engine && vite build",
     "start": "node server.js",
     "check": "tsc",
+    "pretest": "npm run build:engine",
     "test": "node --import tsx --test client/src/lib/*.test.ts server/*.test.js"
   },
   "dependencies": {
@@ -41,6 +44,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.12",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Filter, Plus, Search, Star, X } from "lucide-react";
+import { AlertTriangle, Filter, Loader2, Plus, Search, Star, X } from "lucide-react";
 import { useSimulation } from "@/hooks/use-simulation";
 import type { AssetCategory, SimulationSession } from "@/lib/simulation-engine";
 import { SetupCard } from "@/components/simulation/SetupCard";
@@ -27,7 +27,9 @@ function weeklyPrompt(s: SimulationSession) {
 
 export function Simulation() {
   const sim = useSimulation();
-  const [setup, setSetup] = useState(!sim.session);
+  // null until the learner picks: show setup only when they have no saved simulation.
+  const [setupChoice, setSetup] = useState<boolean | null>(null);
+  const setup = setupChoice ?? !sim.session;
   const [tab, setTab] = useState<Tab>("Overview");
   const [filters, setFilters] = useState<Filters>({ query: "", category: "All", favoritesOnly: false });
   const [filterOpen, setFilterOpen] = useState(false);
@@ -40,6 +42,15 @@ export function Simulation() {
       <button type="button" onClick={sim.clearError} aria-label="Dismiss error" className={`rounded p-0.5 ${focusRing}`} data-testid="button-dismiss-error"><X className="h-4 w-4" /></button>
     </div>
   );
+
+  if (!sim.isLoaded) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4" aria-busy="true">
+        {errorBanner}
+        {!sim.error && <Loader2 className="h-6 w-6 animate-spin text-[#4164ae]" aria-label="Loading your simulation" />}
+      </div>
+    );
+  }
 
   if (setup || !session) {
     return (

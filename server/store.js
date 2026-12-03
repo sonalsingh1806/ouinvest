@@ -30,6 +30,12 @@ async function createPostgresStore(connectionString) {
       expires_at TIMESTAMPTZ NOT NULL
     );
     CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions(user_id);
+    CREATE TABLE IF NOT EXISTS simulations (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      data JSONB NOT NULL,
+      revision INTEGER NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
     CREATE TABLE IF NOT EXISTS learning_progress (
       user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       data JSONB NOT NULL,
@@ -99,6 +105,25 @@ async function createPostgresStore(connectionString) {
         client.release();
       }
     },
+    async getSimulation(userId) {
+      const { rows } = await pool.query("SELECT data, revision FROM simulations WHERE user_id = $1", [userId]);
+      return rows[0] ? { session: rows[0].data, revision: rows[0].revision } : { session: null, revision: 0 };
+    },
+    // Saves only if baseRevision matches what is stored (compare-and-set), so a stale
+    // tab or device can never overwrite newer simulation state.
+    async saveSimulation(userId, session, baseRevision) {
+      const data = JSON.stringify(session);
+      const { rows } = baseRevision === 0
+        ? await pool.query(
+            "INSERT INTO simulations (user_id, data, revision) VALUES ($1, $2, 1) ON CONFLICT (user_id) DO NOTHING RETURNING revision",
+            [userId, data],
+          )
+        : await pool.query(
+            "UPDATE simulations SET data = $2, revision = revision + 1, updated_at = now() WHERE user_id = $1 AND revision = $3 RETURNING revision",
+            [userId, data, baseRevision],
+          );
+      return rows[0] ? { ok: true, revision: rows[0].revision } : { ok: false, ...(await this.getSimulation(userId)) };
+    },
     async close() {
       await pool.end();
     },
@@ -108,8 +133,8 @@ async function createPostgresStore(connectionString) {
 function createFileStore(dir) {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "ouinvest-db.json");
-  let db = { users: [], sessions: [], progress: {} };
-  if (fs.existsSync(file)) db = JSON.parse(fs.readFileSync(file, "utf8"));
+  let db = { users: [], sessions: [], progress: {}, simulations: {} };
+  if (fs.existsSync(file)) db = { simulations: {}, ...JSON.parse(fs.readFileSync(file, "utf8")) };
 
   const save = () => {
     const tmp = `${file}.tmp`;
@@ -155,6 +180,16 @@ function createFileStore(dir) {
       db.progress[userId] = next;
       save();
       return next;
+    },
+    async getSimulation(userId) {
+      return db.simulations[userId] ?? { session: null, revision: 0 };
+    },
+    async saveSimulation(userId, session, baseRevision) {
+      const current = db.simulations[userId] ?? { session: null, revision: 0 };
+      if (current.revision !== baseRevision) return { ok: false, ...current };
+      db.simulations[userId] = { session, revision: current.revision + 1 };
+      save();
+      return { ok: true, revision: current.revision + 1 };
     },
     async close() {},
   };

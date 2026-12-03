@@ -5,7 +5,7 @@ A web app with two feature sets carried over from the OUIinvest prototype, plus 
 1. **Learning module** (`/learn`): a 10-chapter learning path. Chapter 1, *The Language of Money*, has 11 lessons with videos from STACKS, key takeaways and a quiz. Streaks and lesson progress are saved in the browser.
 2. **Simulation** (`/simulation`): practice investing with virtual cash. You choose the starting capital, risk profile, duration and market scenario, then trade stocks, ETFs, bonds and crypto. Prices are synthetic and follow a set path for each scenario. You can control the timeline, get feedback on each trade, work through weekly tasks, and see a history and report.
 
-3. **Accounts** (`/login`, `/signup`): learners sign up with their name, email and password. Each learner's lessons, streaks and chapter progress are saved to their account, so they can continue on any device. Progress someone made in their browser before creating an account is moved into the account the first time they sign in.
+3. **Accounts** (`/login`, `/signup`): learners sign up with their name, email and password. Each learner's lessons, streaks, chapter progress and simulation are saved to their account, so they can continue on any device. Progress or a simulation someone made in their browser before creating an account is moved into the account the first time they sign in.
 
 Every page except log in and sign up requires an account. `/` goes to `/learn`.
 
@@ -24,7 +24,8 @@ client/
     lib/             learning content + progress, simulation engine, media helper
 server.js            production server (Railway entry point)
 server/
-  app.js             API: sign up, log in, log out, current user, learning progress
+  app.js             API: sign up, log in, log out, current user, learning progress, simulation
+  generated/         simulation engine compiled for the server (made by `npm run build:engine`)
   store.js           storage: Postgres when DATABASE_URL is set, otherwise data/ouinvest-db.json
   progress.js        progress rules shared with the client (one completion per lesson, local dates)
   app.test.js        API tests
@@ -77,4 +78,4 @@ Once the variable is set, you can remove the videos from the repo.
 
 - The simulation uses only virtual money and generated prices. It is not live market data and not financial advice.
 - Passwords are hashed with scrypt. Sessions are random tokens in an httpOnly cookie, stored hashed on the server, and last 30 days. Repeated failed logins are rate-limited.
-- Simulation state is still saved per browser, not per account.
+- Simulations are saved to the account shortly after each change and when the tab closes. The server replays every trade with the same engine the browser uses, so a saved simulation can't be edited by hand. Each save carries a revision number: if another tab or device saved something newer, the app shows the newer copy instead of overwriting it.

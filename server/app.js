@@ -10,6 +10,7 @@ import {
   normalizeProgress,
   resolveDay,
 } from "./progress.js";
+import { validateSession } from "./generated/simulation-engine.js";
 
 const scrypt = promisify(crypto.scrypt);
 const SESSION_COOKIE = "oui_session";
@@ -72,7 +73,7 @@ function createLoginLimiter() {
 export function createApiRouter(store, { secureCookies = false } = {}) {
   const router = express.Router();
   const limiter = createLoginLimiter();
-  router.use(express.json({ limit: "200kb" }));
+  router.use(express.json({ limit: "1mb" }));
 
   // Simple CSRF guard: state-changing requests must be JSON (browsers cannot send JSON
   // cross-site without a CORS preflight, which this API never grants).
@@ -210,6 +211,35 @@ export function createApiRouter(store, { secureCookies = false } = {}) {
         return normalizeProgress(incoming);
       });
       res.json({ progress, imported });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.get("/simulation", requireUser, async (req, res, next) => {
+    try {
+      res.json(await store.getSimulation(req.user.id));
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Saves the learner's simulation. The same engine the browser uses replays every trade
+  // against the generated prices, so a saved simulation cannot be edited by hand.
+  // `baseRevision` must match the stored revision; otherwise 409 returns the newer copy.
+  router.put("/simulation", requireUser, async (req, res, next) => {
+    try {
+      const { session, baseRevision } = req.body ?? {};
+      if (!Number.isInteger(baseRevision) || baseRevision < 0) return res.status(400).json({ message: "Missing revision." });
+      let valid;
+      try {
+        valid = validateSession(session);
+      } catch {
+        return res.status(400).json({ message: "That simulation could not be saved because it is invalid." });
+      }
+      const result = await store.saveSimulation(req.user.id, valid, baseRevision);
+      if (!result.ok) return res.status(409).json({ message: "Your simulation was changed somewhere else.", session: result.session, revision: result.revision });
+      res.json({ revision: result.revision });
     } catch (err) {
       next(err);
     }

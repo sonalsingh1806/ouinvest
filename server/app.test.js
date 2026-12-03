@@ -118,3 +118,43 @@ test("state-changing requests must be JSON", async () => {
   const res = await fetch(`${base}/auth/logout`, { method: "POST", body: "x", headers: { "Content-Type": "text/plain" } });
   assert.equal(res.status, 415);
 });
+
+test("simulation is saved per account with revision checks", async () => {
+  const { createSession, executeTrade, advanceDays, defaultConfig } = await import("./generated/simulation-engine.js");
+  const api = client();
+  await api("POST", "/auth/signup", { name: "Sim", email: "sim@example.com", password: "password123" });
+  assert.deepEqual((await api("GET", "/simulation")).body, { session: null, revision: 0 });
+
+  let session = executeTrade(advanceDays(createSession(defaultConfig, 42), 3), "buy", "AAPL", 5);
+  const first = await api("PUT", "/simulation", { session, baseRevision: 0 });
+  assert.equal(first.status, 200);
+  assert.equal(first.body.revision, 1);
+
+  // A stale writer (still on revision 0) is refused and receives the newer copy.
+  const stale = await api("PUT", "/simulation", { session: createSession(defaultConfig, 7), baseRevision: 0 });
+  assert.equal(stale.status, 409);
+  assert.equal(stale.body.revision, 1);
+  assert.equal(stale.body.session.trades.length, 1);
+
+  session = advanceDays(session, 10);
+  assert.equal((await api("PUT", "/simulation", { session, baseRevision: 1 })).body.revision, 2);
+  const loaded = (await api("GET", "/simulation")).body;
+  assert.equal(loaded.revision, 2);
+  assert.equal(loaded.session.day, 13);
+
+  // Other accounts do not see it.
+  const other = client();
+  await other("POST", "/auth/signup", { name: "Other", email: "sim-other@example.com", password: "password123" });
+  assert.equal((await other("GET", "/simulation")).body.session, null);
+  assert.equal((await client()("GET", "/simulation")).status, 401);
+});
+
+test("rejects tampered simulations", async () => {
+  const { createSession, executeTrade, defaultConfig } = await import("./generated/simulation-engine.js");
+  const api = client();
+  await api("POST", "/auth/signup", { name: "T", email: "tamper@example.com", password: "password123" });
+  const session = executeTrade(createSession(defaultConfig, 1), "buy", "AAPL", 1);
+  session.trades[0].price = 0.01; // pretend the share was almost free
+  assert.equal((await api("PUT", "/simulation", { session, baseRevision: 0 })).status, 400);
+  assert.equal((await api("PUT", "/simulation", { session: { hello: "world" }, baseRevision: 0 })).status, 400);
+});
