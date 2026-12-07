@@ -249,7 +249,7 @@ export function createApiRouter(store, { secureCookies = false } = {}) {
 
   // eslint-disable-next-line no-unused-vars
   router.use((err, req, res, _next) => {
-    console.error(err);
+    console.error(`API error on ${req.method} ${req.originalUrl}:`, err);
     if (err.type === "entity.parse.failed") return res.status(400).json({ message: "Invalid request." });
     res.status(500).json({ message: "Something went wrong. Please try again." });
   });

@@ -24,7 +24,13 @@ async function sendJson(url: string, body: unknown): Promise<LearningProgress> {
     credentials: "include",
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (res.status === 401) {
+    // The session ended (for example after the server restarted with a new database):
+    // send the learner back to log in instead of failing silently.
+    queryClient.setQueryData(["/api/auth/me"], null);
+    throw new Error("Your session has ended. Please log in again");
+  }
+  if (!res.ok) throw new Error(data.message || `Server error ${res.status}`);
   return data.progress as LearningProgress;
 }
 
@@ -98,9 +104,10 @@ export function useLearningProgress() {
         setSaveError(null);
         setNow(new Date());
         return true;
-      } catch {
+      } catch (err) {
         queryClient.setQueryData(key, previous);
-        setSaveError("Your progress could not be saved. Check your connection and try again.");
+        const reason = err instanceof Error && err.message && err.message !== "Request failed" ? ` (${err.message})` : "";
+        setSaveError(`Your progress could not be saved${reason}. Check your connection and try again.`);
         return false;
       }
     },

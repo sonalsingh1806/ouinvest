@@ -15,6 +15,14 @@ async function createPostgresStore(connectionString) {
     connectionString,
     ssl: process.env.PGSSLMODE === "require" ? { rejectUnauthorized: false } : undefined,
     max: 5,
+    connectionTimeoutMillis: 10_000,
+    idleTimeoutMillis: 30_000,
+    keepAlive: true,
+  });
+  // A dropped idle connection (database restart, network blip) must not crash the app;
+  // the pool discards the broken connection and opens a new one on the next query.
+  pool.on("error", (err) => {
+    console.error("Postgres idle connection error (recovering):", err.message);
   });
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
@@ -99,7 +107,7 @@ async function createPostgresStore(connectionString) {
         await client.query("COMMIT");
         return next;
       } catch (err) {
-        await client.query("ROLLBACK");
+        await client.query("ROLLBACK").catch(() => undefined);
         throw err;
       } finally {
         client.release();
