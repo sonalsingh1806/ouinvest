@@ -5,7 +5,6 @@ import {
   BookOpen,
   Home,
   Menu,
-  MessageCircle,
   LogOut,
   Search,
   TrendingUp,
@@ -23,10 +22,6 @@ type NavItem = {
 const mainNav: NavItem[] = [
   { label: "Learn", href: "/learn", icon: BookOpen },
   { label: "Simulation", href: "/simulation", icon: TrendingUp },
-];
-
-const utilityNav: NavItem[] = [
-  { label: "Get Help", href: "/help", icon: MessageCircle },
 ];
 
 export function BrandMark() {
@@ -82,7 +77,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const isActiveRoute = (href: string) =>
     location === href || (href !== "/" && location.startsWith(`${href}/`));
 
-  const activeItem = [...mainNav, ...utilityNav].find((n) => isActiveRoute(n.href))?.label || "Learn";
+  const activeItem = mainNav.find((n) => isActiveRoute(n.href))?.label || "Learn";
 
   return (
     <div className="oui-dashboard oui-noise flex min-h-[100dvh]">
@@ -144,26 +139,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <nav aria-label="Support navigation" className="mt-auto space-y-1">
-          {utilityNav.map(({ label, href, icon: Icon }) => {
-            const selected = isActiveRoute(href);
-            return (
-              <button
-                type="button"
-                key={label}
-                onClick={() => handleNav(href, label)}
-                className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left ${navTypography} transition-colors ${
-                  selected ? "bg-[#e4e6ef] text-[#303452]" : "text-[#6b6e79] hover:bg-[#eceef3] hover:text-[#303452]"
-                }`}
-                data-testid={`nav-${label.toLowerCase().replaceAll(" ", "-")}`}
-              >
-                <Icon className="h-3 w-3" strokeWidth={1.8} />
-                {label}
-              </button>
-            )
-          })}
-
-          <div className="mt-5 flex items-center gap-2 border-t border-[#e2e4ea] px-1.5 pt-3">
+        <div className="mt-auto">
+          <div className="flex items-center gap-2 border-t border-[#e2e4ea] px-1.5 pt-3">
             <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d98d6b] font-bold text-white ${isLearn ? "text-[11px]" : "text-[9px]"}`} data-testid="avatar-user" aria-hidden="true">{initials}</div>
             <div className="min-w-0" data-testid="text-current-user">
               <p className={`truncate font-semibold text-[#383b48] ${isLearn ? "text-[14px] leading-[1.4]" : "text-[9px]"}`}>{user?.name}</p>
@@ -180,7 +157,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <LogOut className="h-3.5 w-3.5" />
             </button>
           </div>
-        </nav>
+        </div>
       </aside>
 
       {mobileOpen && <button type="button" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-20 bg-[#1d2140]/20 md:hidden" aria-label="Close navigation overlay" />}
